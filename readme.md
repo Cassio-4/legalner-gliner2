@@ -69,34 +69,9 @@ Notes:
   the mean of per-batch total losses, and these appear to scale with eval batch size
   (4 for seed 0, 8 for the rest). That would explain the roughly 2× gap.
 
-### EXP-02: LeNER-Br, gliner2.5-multi-v1 (mDeBERTa-v3-base), effective batch 16
+### EXP-02: LeNER-Br, gliner2.5-multi-v1 (mDeBERTa-v3-base), LoRA, effective batch 16
 
-| Setting | Value |
-|---|---|
-| Model | `fastino/gliner2.5-multi-v1` |
-| Dataset | `lener` (test: 1389 sentences) |
-| Batch | 8 × grad accum 2 = effective 16, eval batch 8 |
-| Launcher | `run_legalner_deberta_base.sh` |
-| Runs | `output/EXP-02/gliner2_mDeBERTa_base_lener_s{0,42}` |
-
-| Seed | Micro F1 | Epochs | Best dev loss | Train time (min) |
-|---:|---:|---:|---:|---:|
-| 0 | 0.8944 | 7 | 102.23 | 50.9 |
-| 42 | 0.9006 | 30 | 73.72 | 234.5 |
-
-**Micro F1 (n=2): 0.8975 ± 0.0044**
-
-Notes:
-
-- Seed 0 early-stopped at epoch 7. Its best dev loss came at epoch 2, and it never
-  improved after that.
-- Seed 42 ran all 30 epochs and was still improving at epoch 30 (dev loss 75.9 → 73.7).
-- Despite the very different dev losses, test micro F1 differs by only 0.6 points.
-- With n=2 the std is not reliable. More seeds are needed.
-
-### EXP-03: LeNER-Br, gliner2.5-multi-v1 (mDeBERTa-v3-base), LoRA, effective batch 16
-
-Same as EXP-02, except it uses LoRA instead of full fine-tuning and a higher learning rate.
+LoRA instead of full fine-tuning and a higher learning rate.
 
 | Setting | Value |
 |---|---|

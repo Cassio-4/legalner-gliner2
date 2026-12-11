@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# EXP-03: LoRA fine-tune of GLiNER2 (gliner2.5-multi-v1, mDeBERTa-v3-base encoder) on LeNER-Br,
+# EXP-02: LoRA fine-tune of GLiNER2 (gliner2.5-multi-v1, mDeBERTa-v3-base encoder) on LeNER-Br,
 # then score best/ on the test split.
 # Same setup as EXP-02 (run_legalner_deberta_base.sh) except: LoRA r=8, alpha=16, dropout 0.05
 # on encoder + extractive_head, and lr 2e-4.
